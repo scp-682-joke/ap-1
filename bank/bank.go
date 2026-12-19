@@ -21,6 +21,15 @@ type BankAccount struct {
 	history       []Transaction
 }
 
+func NewBankAccount(owner, accountNumber string, balance float64) *BankAccount {
+	return &BankAccount{
+		Owner:         owner,
+		AccountNumber: accountNumber,
+		Balance:       balance,
+		history:       []Transaction{},
+	}
+}
+
 func (a *BankAccount) Deposit(amount float64) error {
 	if amount <= 0 {
 		return fmt.Errorf("Deposit amount must be positive.")
@@ -68,6 +77,6 @@ func (a *BankAccount) ProcessTransactions(txs []Transaction) []string {
 	return results
 }
 
-func (a *BankAccount) GetTransactionHistory() []Transaction {
+func (a *BankAccount) History() []Transaction {
 	return a.history
 }
